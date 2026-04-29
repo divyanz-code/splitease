@@ -1,0 +1,14 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="100dp"
+    android:height="100dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <!-- Circle background -->
+    <path
+        android:fillColor="#1DB954"
+        android:pathData="M50,50m-45,0a45,45 0,1 1,90 0a45,45 0,1 1,-90 0" />
+    <!-- Dollar sign -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M52,25v5.5c5.5,1 9.5,4 10,8.5h-6c-0.5,-2.5 -2.5,-4.5 -5.5,-5v12l1.5,0.5c6,1.5 10,4.5 10,10.5c0,6 -4.5,10 -11,11v5.5h-4v-5.5c-6,-1 -10.5,-4.5 -11,-9.5h6c0.5,3 3,5.5 6.5,6v-12.5l-1.5,-0.5c-5.5,-1.5 -9.5,-4 -9.5,-10c0,-5.5 4,-9.5 10.5,-10.5v-5.5h4zM48,46v-11c-3,0.5 -5,2.5 -5,5.5c0,3 2,4.5 5,5.5zM52,54v12c3.5,-0.5 5.5,-3 5.5,-6c0,-3.5 -2,-5 -5.5,-6z" />
+</vector>

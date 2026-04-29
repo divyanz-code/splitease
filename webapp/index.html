@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SplitEase — Split expenses, not friendships</title>
+    <meta name="description" content="SplitEase is a modern expense sharing app that helps you manage shared expenses with friends, roommates, and travel partners.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- ============ AUTH SCREENS ============ -->
+    <div id="auth-screen" class="screen active">
+        <div class="auth-container">
+            <div class="auth-brand">
+                <div class="logo-circle">
+                    <span class="material-icons-round logo-icon">account_balance_wallet</span>
+                </div>
+                <h1 class="brand-name">Split<span class="brand-accent">Ease</span></h1>
+                <p class="brand-tagline">Split expenses, not friendships</p>
+            </div>
+
+            <!-- Login Form -->
+            <div id="login-form" class="auth-form">
+                <div class="input-group">
+                    <span class="material-icons-round input-icon">email</span>
+                    <input type="email" id="login-email" placeholder="Email address" autocomplete="email">
+                </div>
+                <div class="input-group">
+                    <span class="material-icons-round input-icon">lock</span>
+                    <input type="password" id="login-password" placeholder="Password" autocomplete="current-password">
+                </div>
+                <button id="btn-login" class="btn-primary" onclick="handleLogin()">
+                    <span class="btn-text">Log In</span>
+                    <div class="btn-loader hidden"></div>
+                </button>
+                <p class="auth-switch">Don't have an account? <a href="#" onclick="showRegister()">Sign Up</a></p>
+            </div>
+
+            <!-- Register Form -->
+            <div id="register-form" class="auth-form hidden">
+                <div class="input-group">
+                    <span class="material-icons-round input-icon">person</span>
+                    <input type="text" id="reg-username" placeholder="Username" autocomplete="username">
+                </div>
+                <div class="input-group">
+                    <span class="material-icons-round input-icon">badge</span>
+                    <input type="text" id="reg-displayname" placeholder="Display Name">
+                </div>
+                <div class="input-group">
+                    <span class="material-icons-round input-icon">email</span>
+                    <input type="email" id="reg-email" placeholder="Email address" autocomplete="email">
+                </div>
+                <div class="input-group">
+                    <span class="material-icons-round input-icon">lock</span>
+                    <input type="password" id="reg-password" placeholder="Password (min 6 chars)" autocomplete="new-password">
+                </div>
+                <div class="input-group">
+                    <span class="material-icons-round input-icon">lock</span>
+                    <input type="password" id="reg-confirm" placeholder="Confirm Password">
+                </div>
+                <button id="btn-register" class="btn-primary" onclick="handleRegister()">
+                    <span class="btn-text">Create Account</span>
+                    <div class="btn-loader hidden"></div>
+                </button>
+                <p class="auth-switch">Already have an account? <a href="#" onclick="showLogin()">Log In</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ MAIN APP ============ -->
+    <div id="app-screen" class="screen">
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <div class="top-bar-left">
+                <h2 class="page-title" id="page-title">Dashboard</h2>
+            </div>
+            <div class="top-bar-right">
+                <span class="user-greeting" id="user-greeting">Hi, User</span>
+                <button class="icon-btn" onclick="handleLogout()" title="Logout">
+                    <span class="material-icons-round">logout</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content" id="main-content">
+            <!-- Dashboard View -->
+            <div id="view-dashboard" class="view active">
+                <!-- Balance Cards -->
+                <div class="balance-hero">
+                    <div class="balance-main-card glass-card">
+                        <p class="balance-label">Net Balance</p>
+                        <h2 class="balance-amount" id="net-balance">$0.00</h2>
+                        <p class="balance-sub" id="net-label">All settled up ✓</p>
+                    </div>
+                    <div class="balance-row">
+                        <div class="balance-mini glass-card">
+                            <span class="material-icons-round balance-icon positive">arrow_downward</span>
+                            <div>
+                                <p class="mini-label">You are owed</p>
+                                <p class="mini-amount positive" id="total-owed">$0.00</p>
+                            </div>
+                        </div>
+                        <div class="balance-mini glass-card">
+                            <span class="material-icons-round balance-icon negative">arrow_upward</span>
+                            <div>
+                                <p class="mini-label">You owe</p>
+                                <p class="mini-amount negative" id="total-owe">$0.00</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Groups Section -->
+                <div class="section-header">
+                    <h3>Your Groups</h3>
+                    <button class="btn-small" onclick="showCreateGroup()">
+                        <span class="material-icons-round">add</span> New Group
+                    </button>
+                </div>
+                <div id="groups-list" class="groups-grid">
+                    <div class="empty-state" id="no-groups">
+                        <span class="material-icons-round empty-icon">group_add</span>
+                        <p>No groups yet</p>
+                        <small>Create one to start splitting expenses!</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Create Group View -->
+            <div id="view-create-group" class="view">
+                <button class="back-btn" onclick="goToDashboard()">
+                    <span class="material-icons-round">arrow_back</span> Back
+                </button>
+                <h3 class="view-title">Create New Group</h3>
+                <div class="form-card glass-card">
+                    <div class="input-group">
+                        <span class="material-icons-round input-icon">group</span>
+                        <input type="text" id="group-name" placeholder="Group name">
+                    </div>
+                    <div class="input-group">
+                        <span class="material-icons-round input-icon">description</span>
+                        <input type="text" id="group-desc" placeholder="Description (optional)">
+                    </div>
+                    <div class="input-group">
+                        <span class="material-icons-round input-icon">category</span>
+                        <select id="group-category">
+                            <option value="general">General</option>
+                            <option value="travel">Trip / Travel</option>
+                            <option value="home">Home / Roommates</option>
+                            <option value="couple">Couple</option>
+                            <option value="work">Work</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <button class="btn-primary" onclick="handleCreateGroup()">
+                        <span class="btn-text">Create Group</span>
+                        <div class="btn-loader hidden"></div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Group Detail View -->
+            <div id="view-group-detail" class="view">
+                <button class="back-btn" onclick="goToDashboard()">
+                    <span class="material-icons-round">arrow_back</span> Back
+                </button>
+                <div class="group-header">
+                    <div>
+                        <h3 class="view-title" id="detail-group-name">Group</h3>
+                        <p class="group-meta" id="detail-members-text">0 members</p>
+                    </div>
+                    <button class="btn-small" onclick="showAddMemberModal()">
+                        <span class="material-icons-round">person_add</span> Add
+                    </button>
+                </div>
+
+                <!-- Group Balance Summary -->
+                <div class="group-balance-card glass-card" id="group-balance-card">
+                    <div class="group-balance-top">
+                        <div>
+                            <p class="mini-label">Total Expenses</p>
+                            <h3 class="group-total" id="group-total-expenses">$0.00</h3>
+                        </div>
+                    </div>
+                    <div class="debts-list" id="debts-list"></div>
+                </div>
+
+                <!-- Expenses List -->
+                <div class="section-header">
+                    <h3>Expenses</h3>
+                    <button class="btn-small" onclick="showAddExpense()">
+                        <span class="material-icons-round">add</span> Add
+                    </button>
+                </div>
+                <div id="expenses-list" class="expenses-list">
+                    <div class="empty-state" id="no-expenses">
+                        <span class="material-icons-round empty-icon">receipt_long</span>
+                        <p>No expenses yet</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Expense View -->
+            <div id="view-add-expense" class="view">
+                <button class="back-btn" onclick="showGroupDetail(currentGroupId)">
+                    <span class="material-icons-round">arrow_back</span> Back
+                </button>
+                <h3 class="view-title">Add Expense</h3>
+                <div class="form-card glass-card">
+                    <div class="input-group amount-input">
+                        <span class="currency-symbol">$</span>
+                        <input type="number" id="expense-amount" placeholder="0.00" step="0.01" min="0">
+                    </div>
+                    <div class="input-group">
+                        <span class="material-icons-round input-icon">receipt</span>
+                        <input type="text" id="expense-desc" placeholder="Description (e.g. Dinner)">
+                    </div>
+                    <div class="input-group">
+                        <span class="material-icons-round input-icon">category</span>
+                        <select id="expense-category">
+                            <option value="general">General</option>
+                            <option value="food">Food & Drink</option>
+                            <option value="transport">Transport</option>
+                            <option value="entertainment">Entertainment</option>
+                            <option value="shopping">Shopping</option>
+                            <option value="utilities">Utilities</option>
+                            <option value="rent">Rent</option>
+                            <option value="travel">Travel</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <span class="material-icons-round input-icon">call_split</span>
+                        <select id="expense-split-type">
+                            <option value="equal">Split Equally</option>
+                            <option value="unequal">Split Unequally</option>
+                            <option value="percentage">Split by Percentage</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <span class="material-icons-round input-icon">notes</span>
+                        <input type="text" id="expense-notes" placeholder="Notes (optional)">
+                    </div>
+                    <button class="btn-primary" onclick="handleAddExpense()">
+                        <span class="btn-text">Add Expense</span>
+                        <div class="btn-loader hidden"></div>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Member Modal -->
+    <div id="modal-overlay" class="modal-overlay hidden" onclick="closeModal()">
+        <div class="modal glass-card" onclick="event.stopPropagation()">
+            <h3>Add Member</h3>
+            <div class="input-group">
+                <span class="material-icons-round input-icon">person_search</span>
+                <input type="text" id="member-username" placeholder="Enter username">
+            </div>
+            <div class="modal-buttons">
+                <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+                <button class="btn-primary" onclick="handleAddMember()">Add</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

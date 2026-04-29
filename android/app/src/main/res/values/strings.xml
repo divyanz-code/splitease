@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SplitEase</string>
+    <string name="tagline">Split expenses, not friendships</string>
+
+    <!-- Auth -->
+    <string name="login">Log In</string>
+    <string name="register">Sign Up</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="username">Username</string>
+    <string name="display_name">Display Name</string>
+    <string name="confirm_password">Confirm Password</string>
+    <string name="forgot_password">Forgot Password?</string>
+    <string name="no_account">Don\'t have an account? Sign Up</string>
+    <string name="have_account">Already have an account? Log In</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard">Dashboard</string>
+    <string name="total_balance">Total Balance</string>
+    <string name="you_are_owed">You are owed</string>
+    <string name="you_owe">You owe</string>
+    <string name="recent_activity">Recent Activity</string>
+    <string name="view_all">View All</string>
+
+    <!-- Groups -->
+    <string name="groups">Groups</string>
+    <string name="create_group">Create Group</string>
+    <string name="group_name">Group Name</string>
+    <string name="group_description">Description (optional)</string>
+    <string name="add_members">Add Members</string>
+    <string name="no_groups">No groups yet. Create one!</string>
+
+    <!-- Expenses -->
+    <string name="add_expense">Add Expense</string>
+    <string name="expense_amount">Amount</string>
+    <string name="expense_description">Description</string>
+    <string name="paid_by">Paid by</string>
+    <string name="split_type">Split Type</string>
+    <string name="split_equally">Split Equally</string>
+    <string name="split_unequally">Split Unequally</string>
+    <string name="split_by_percentage">Split by Percentage</string>
+    <string name="participants">Participants</string>
+
+    <!-- Balances -->
+    <string name="balances">Balances</string>
+    <string name="settle_up">Settle Up</string>
+    <string name="settlement_amount">Settlement Amount</string>
+
+    <!-- Categories -->
+    <string name="category_general">General</string>
+    <string name="category_food">Food &amp; Drink</string>
+    <string name="category_transport">Transport</string>
+    <string name="category_entertainment">Entertainment</string>
+    <string name="category_shopping">Shopping</string>
+    <string name="category_utilities">Utilities</string>
+    <string name="category_rent">Rent</string>
+    <string name="category_travel">Travel</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_groups">Groups</string>
+    <string name="nav_activity">Activity</string>
+    <string name="nav_account">Account</string>
+
+    <!-- Common -->
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="edit">Edit</string>
+    <string name="loading">Loading…</string>
+    <string name="error_occurred">An error occurred</string>
+    <string name="no_internet">No internet connection</string>
+    <string name="retry">Retry</string>
+</resources>

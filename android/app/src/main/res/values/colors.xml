@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary Brand Colors - Teal/Green gradient palette -->
+    <color name="primary">#FF1DB954</color>
+    <color name="primary_dark">#FF0D9B40</color>
+    <color name="primary_light">#FF4ADE80</color>
+    <color name="primary_variant">#FF16A34A</color>
+
+    <!-- Secondary Colors - Warm accent -->
+    <color name="secondary">#FFFBBF24</color>
+    <color name="secondary_dark">#FFF59E0B</color>
+    <color name="secondary_light">#FFFDE68A</color>
+
+    <!-- Background Colors -->
+    <color name="bg_dark">#FF0F172A</color>
+    <color name="bg_card">#FF1E293B</color>
+    <color name="bg_card_light">#FF334155</color>
+    <color name="bg_surface">#FF1A1A2E</color>
+    <color name="bg_input">#FF253247</color>
+
+    <!-- Text Colors -->
+    <color name="text_primary">#FFFFFFFF</color>
+    <color name="text_secondary">#FFB0BEC5</color>
+    <color name="text_hint">#FF64748B</color>
+    <color name="text_on_primary">#FFFFFFFF</color>
+
+    <!-- Status Colors -->
+    <color name="positive">#FF4ADE80</color>
+    <color name="negative">#FFEF4444</color>
+    <color name="warning">#FFFBBF24</color>
+    <color name="info">#FF60A5FA</color>
+    <color name="settled">#FF94A3B8</color>
+
+    <!-- Gradient Colors -->
+    <color name="gradient_start">#FF1DB954</color>
+    <color name="gradient_mid">#FF10B981</color>
+    <color name="gradient_end">#FF06B6D4</color>
+
+    <!-- Category Colors -->
+    <color name="cat_food">#FFFF6B6B</color>
+    <color name="cat_transport">#FF4ECDC4</color>
+    <color name="cat_entertainment">#FFFFE66D</color>
+    <color name="cat_shopping">#FFFF8A65</color>
+    <color name="cat_utilities">#FF7C4DFF</color>
+    <color name="cat_rent">#FF26C6DA</color>
+    <color name="cat_travel">#FFEC407A</color>
+    <color name="cat_general">#FF78909C</color>
+
+    <!-- Material Overrides -->
+    <color name="design_default_color_primary">@color/primary</color>
+    <color name="design_default_color_secondary">@color/secondary</color>
+
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+    <color name="transparent">#00000000</color>
+
+    <!-- Ripple -->
+    <color name="ripple_color">#33FFFFFF</color>
+</resources>
